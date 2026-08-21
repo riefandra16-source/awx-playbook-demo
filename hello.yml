@@ -1,0 +1,16 @@
+---
+- name: Hello AWX Demo Playbook
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Print greeting message
+      debug:
+        msg: "Hello from AWX! This playbook was executed successfully."
+
+    - name: Show current date and time
+      command: date
+      register: current_date
+
+    - name: Display the date output
+      debug:
+        var: current_date.stdout
